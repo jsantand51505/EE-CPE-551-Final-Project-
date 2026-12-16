@@ -1,3 +1,12 @@
+"""
+This module draws all the charts that show the monthly weather for the six CSV files.
+
+Project: City Weather Analysis
+
+Author: Joaquin Santander
+
+"""
+
 import calendar
 from pathlib import Path
 
