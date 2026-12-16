@@ -228,8 +228,11 @@ class WeatherAnalyzer:
         return f"Weather_Analyzer(city={self.city.name}, z>={self.z_threshold}"
 
 if __name__ == "__main__":
+    rng = np.random.default_rng(42)
     demo = pd.DataFrame({
         "date": pd.date_range("2024-01-01", periods=60),
+        "tavg": rng.normal(loc=35, scale=8, size=60),
+        "percip": rng.exponential(scale=0.2, size=60),
     })
     analyzer = WeatherAnalyzer(CityWeather("Demo City", demo))
     print(analyzer.city)
