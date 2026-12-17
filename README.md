@@ -25,23 +25,24 @@ We decided to use synthetic data for the CSV files that were generated with AI a
 
 # Project file/module structure
 
-```
-weather_project/
-├── main.ipynb                 main program (Jupyter Notebook)
-├── organize.py                read, check and combine the CSV files
-├── monthly.py                 monthly calculations and printing
-├── models.py                  classes CityWeather and WeatherCollection
-├── recommend.py               comfort scores; ask_month, ask_preferences, find_best
-├── plots.py                   line charts, 2025 bar charts, comfort heat map
-├── generate_synthetic_data.py creates the synthetic CSV files (Option A)
-├── fetch_real_data.py         downloads real data (Option B)
-├── conftest.py                lets pytest import the modules
-├── tests/test_weather.py      Pytest test cases
-├── data/                      one daily CSV per city
-├── output/                    charts saved by the notebook
-├── requirements.txt
-└── README.md
-```
+"""
+- READEME. md                        # Describes the entire project and program
+- chicago.csv                        # City dataset for Midwest
+- houston.csv                        # City dataset for the South
+- los_angeles.csv                    # City dataset for the West Coast
+- main.ipynb                         # This is where our main program runs
+- models.py                          # Groups the data by city and ranks cities
+- monthly.py                         # Monthly calculations and printing
+- monthly_summary_2015_2025.csv      # Gives a monthly summary of the temperatures in all six cities
+- new_york_city.csv                  # City dataset for the Northeast
+- organize.py                        # Reads, checks, and combines the CSV's 
+- phoenix.csv                        # City dataset for the Southwest
+- plots.py                           # Draws the line charts by month
+- recommend.py                       # Suggests the best city and month
+- seattle.csv                        # City dataset for the Pacific Northwest
+- summary_2025.csv                   # Gives a summary for the temperatures in 2025
+
+"""
 
 
 # Project dependencies/environments/libraries, and how to install them on Windows or Mac. For Jupyter Notebook, specify the kernel information
