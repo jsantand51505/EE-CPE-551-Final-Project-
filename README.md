@@ -30,7 +30,7 @@ We decided to use synthetic data for the CSV files that were generated with AI a
 - chicago.csv                        # City dataset for Midwest
 - houston.csv                        # City dataset for the South
 - los_angeles.csv                    # City dataset for the West Coast
-- main.ipynb                         # This is where our main program runs
+- finalmain.ipynb                    # This is where our main program runs
 - models.py                          # Groups the data by city and ranks cities
 - monthly.py                         # Monthly calculations and printing
 - monthly_summary_2015_2025.csv      # Gives a monthly summary of the temperatures in all six cities
@@ -62,7 +62,7 @@ For part 1, CSV loading and validation occur in organize.py. It checks that file
 
 For part 2, we have classes and collection in models.py. It uses CityWeather and WeatherCollection to store city data, access individual cities, compares cities by month/other metrics, and loads CSV collections. It also creates charts in plots.py. It creates typical monthly line charts, a multi-panel chart, a 2025 summary bar chart, and a comfort score heatmap, saving images to output/. We also have recommendations in recommend.py. That builds typical city tables, validates months and comfort preferences, scores city-month pairs from 0 to 100, and finds the best matches. We finally have the main notebook, named finalmain.ipynm. This runs the full workflow from loading data to printing tables, making charts, and showing recommendations.
 
-For the grading rubric, we had an organized structure and modularity, splitting the code cleanly across modules and the main notebook. We also have validation and error handling, where we check inputs and raise clear errors or falling back to defaults when needed. We also have successful testing and documentation, shown in tests/test_weather.py and this README.md.
+For the grading rubric, we had an organized structure and modularity, splitting the code cleanly across modules and the main notebook. We also have validation and error handling, where we check inputs and raise clear errors or falling back to defaults when needed. 
 
 # Step-by-step and detailed instructions on how to run the program on Windows or Mac.
 For Mac:
@@ -74,9 +74,43 @@ On the top, click select kernel and choose Python 3 (ipykernel)
 Restart the kernel and run the cells from top to bottom
 Check output/ for the saved chart images.
 
+(More Detailed Explanation)
+1. Open the Terminal app (press Cmd+Space, type "Terminal", press Enter).
+2. Go to the project folder. Type `cd`, a space, and the folder path in quotes, then press Enter.
+   Example from our computer: `cd "/Users/abygailseslowsky/Desktop/551 Final Project"`.
+   Check that you are in the right place by typing `ls`. You should see `main.ipynb`,
+   `models.py`, `data` and `requirements.txt`.
+3. Create a virtual environment: `python3 -m venv .venv`
+4. Activate it: `source .venv/bin/activate`. The word `(.venv)` appears at the start of the line.
+5. Install the libraries: `pip install -r requirements.txt` (this takes a minute or two).
+6. Register the Jupyter kernel: `python -m ipykernel install --user --name weather-551 --display-name "Python 3.13 (weather-551)"`
+7. Open the project in VS Code: type `code .` and press Enter. (If that does not work, open VS Code
+   and choose File -> Open Folder, then select the project folder.)
+8. In the VS Code file list on the left, click `main.ipynb`.
+9. At the top right of the notebook, click Select Kernel, choose Python Environments, and
+   pick .venv (or Python 3.14 (weather-551)). If you are only offered "Python 3 (ipykernel)",
+   choose that one.
+10. Click Restart in the notebook toolbar, then click Run All. (Or run each cell from top
+    to bottom with Shift+Enter, starting with the first code cell, which has the imports.)
+11. Wait about 30-60 seconds. A green check mark appears next to each finished cell.
+
 For Windows:
 The process is the same, but to go to the project folder, write:
 cd "C:\path\to\551 Final Project"
+
+(More Detailed Explanation)
+1. Open PowerShell (press the Windows key, type "PowerShell", press Enter).
+2. Go to the project folder: `cd "C:\path\to\551 Final Project"` (replace the path with where
+   the folder is, for example `cd "C:\Users\YourName\Desktop\551 Final Project"`).
+   Type `dir` to check that you see `main.ipynb`, `models.py`, `data` and `requirements.txt`.
+3. Create a virtual environment: `py -3.14 -m venv .venv`
+4. Activate it: `.venv\Scripts\activate`. If PowerShell blocks this, run
+   `Set-ExecutionPolicy -Scope Process RemoteSigned` and try again.
+5. Install the libraries: `pip install -r requirements.txt`
+6. Register the Jupyter kernel: `python -m ipykernel install --user --name weather-551 --display-name "Python 3.14 (weather-551)"`
+7. Open the project in VS Code: type `code .` and press Enter (or File -> Open Folder).
+8. Steps 8-11 are the same as on Mac: open `main.ipynb`, click Select Kernel and choose the
+   `.venv` environment, click Restart, then Run All
 
 # Group member names, emails, and Stevens IDs
 Group Members: Abygail Seslowsky and Joaquin Santander
