@@ -52,13 +52,19 @@ def typical_from_cities(cities):
     if not cities:
         raise ValueError("No cities supplied")
     rows = []
-    for name, city in cities.items():
-        table = monthly_climate_table(city)
-        typical = table.groupby(table.index.month).mean()
+    for city in cities:
+        monthly = city.monthly()
+        typical = monthly.groupby(level="month").mean()
         for month, values in typical.iterrows():
-            rows.append({"city": name, "month": int(month), **values.to_dict()})
-    frame = pd.DataFrame(rows).rename(columns={"precip_total": "precip",
-                                               "avg_wind": "wind"})
+            rows.append({"city": city.name, "month": int(month), **values.to_dict()})
+    frame = pd.DataFrame(rows).rename(
+        columns={
+            "high_temp": "avg_high",
+            "low_temp": "avg_low",
+            "total_precip": "precip",
+            "avg_wind": "wind",
+        }
+    )
     for column in ("avg_temp", "avg_high", "avg_low", "precip", "wind"):
         if column not in frame.columns:
             frame[column] = float("nan")
@@ -222,7 +228,6 @@ def comfort_score(avg_temp, precip, wind, preferences):
     return 100 * sum(weight * score for weight, score in parts) / total_weight
 
 
-@timed
 def score_all(typical, preferences=None):
     """Score every (city, month) row of the typical table.
 
