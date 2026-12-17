@@ -25,7 +25,7 @@ We decided to use synthetic data for the CSV files that were generated with AI a
 
 # Project file/module structure
 
-"""
+
 - READEME. md                        # Describes the entire project and program
 - chicago.csv                        # City dataset for Midwest
 - houston.csv                        # City dataset for the South
@@ -42,7 +42,7 @@ We decided to use synthetic data for the CSV files that were generated with AI a
 - seattle.csv                        # City dataset for the Pacific Northwest
 - summary_2025.csv                   # Gives a summary for the temperatures in 2025
 
-"""
+
 
 
 # Project dependencies/environments/libraries, and how to install them on Windows or Mac. For Jupyter Notebook, specify the kernel information
